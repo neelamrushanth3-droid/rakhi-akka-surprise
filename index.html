@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy 1 Year ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Courier New", monospace;
+
+    background:
+        radial-gradient(circle at 20% 30%, #ffd0dc 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, #fff0d5 0%, transparent 40%),
+        linear-gradient(120deg, #ffc4d3, #fff0dc);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    color: #e91e4d;
+    font-size: 18px;
+    opacity: 0.65;
+    pointer-events: none;
+    animation: floatHeart linear infinite;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main container */
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Envelope */
+
+.envelope-screen {
+    animation: fadeIn .8s ease;
+}
+
+.envelope {
+    width: 230px;
+    height: 145px;
+    background: #fff7f1;
+    border: 4px solid #d95b75;
+    border-radius: 7px;
+    position: relative;
+    margin: auto;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(150, 40, 70, .18);
+    transition: .3s;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 111px solid transparent;
+    border-right: 111px solid transparent;
+    border-top: 75px solid #ef8fa5;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 111px solid transparent;
+    border-right: 111px solid transparent;
+    border-bottom: 70px solid #fff7f1;
+}
+
+.envelope-heart {
+    position: absolute;
+    z-index: 5;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: #ed284f;
+    font-size: 28px;
+}
+
+.envelope-title {
+    margin-top: 18px;
+    color: #55252f;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.date {
+    margin-top: 8px;
+    color: #7d5058;
+    font-size: 13px;
+}
+
+.open-text {
+    margin-top: 70px;
+    color: #743642;
+    font-size: 13px;
+}
+
+/* Computer window */
+
+.window {
+    width: 350px;
+    margin: auto;
+
+    background: #ffb2c7;
+
+    border: 3px solid #c9506b;
+    border-radius: 8px;
+
+    box-shadow:
+        0 12px 25px rgba(120, 30, 55, .25);
+
+    overflow: hidden;
+
+    animation: pop .5s ease;
+}
+
+/* Window top */
+
+.window-header {
+    height: 40px;
+
+    background: #f47f9d;
+
+    border-bottom: 3px solid #c9506b;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 10px;
+
+    color: #431c25;
+    font-weight: bold;
+}
+
+.window-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.window-buttons span {
+    width: 17px;
+    height: 17px;
+
+    background: #ffe7ed;
+
+    border: 2px solid #a84258;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 10px;
+}
+
+/* Small heart bar */
+
+.heart-bar {
+    height: 38px;
+
+    background: #ffe5ec;
+
+    border-bottom: 2px solid #d65c75;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #d8224b;
+
+    letter-spacing: 8px;
+}
+
+/* Pink checker background */
+
+.window-content {
+    padding: 18px 15px 22px;
+
+    background-color: #ff9fba;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.18) 50%,
+            transparent 50%
+        ),
+        linear-gradient(
+            rgba(255,255,255,.18) 50%,
+            transparent 50%
+        );
+
+    background-size: 14px 14px;
+}
+
+.question {
+    color: #30151c;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    line-height: 1.25;
+
+    margin-bottom: 15px;
+}
+
+/* Pixel-style character */
+
+.pixel-couple {
+    width: 125px;
+    height: 115px;
+
+    margin: 0 auto 15px;
+
+    position: relative;
+
+    image-rendering: pixelated;
+}
+
+/* Left character */
+
+.pixel-couple::before {
+    content: "";
+
+    position: absolute;
+
+    left: 5px;
+    top: 15px;
+
+    width: 55px;
+    height: 70px;
+
+    background:
+        linear-gradient(#111 0 0) 0 0 / 55px 12px,
+        linear-gradient(#111 0 0) 0 12px / 12px 55px,
+        linear-gradient(#111 0 0) 43px 12px / 12px 55px,
+        linear-gradient(#fff 0 0) 12px 25px / 15px 17px,
+        linear-gradient(#fff 0 0) 28px 25px / 15px 17px,
+        linear-gradient(#111 0 0) 12px 42px / 31px 25px,
+        linear-gradient(#ed284f 0 0) 20px 50px / 18px 15px;
+
+    background-repeat: no-repeat;
+
+    border-radius: 8px;
+}
+
+/* Right character */
+
+.pixel-couple::after {
+    content: "";
+
+    position: absolute;
+
+    right: 5px;
+    top: 15px;
+
+    width: 55px;
+    height: 70px;
+
+    background:
+        linear-gradient(#111 0 0) 0 0 / 55px 12px,
+        linear-gradient(#111 0 0) 0 12px / 12px 55px,
+        linear-gradient(#111 0 0) 43px 12px / 12px 55px,
+        linear-gradient(#fff 0 0) 12px 25px / 15px 17px,
+        linear-gradient(#fff 0 0) 28px 25px / 15px 17px,
+        linear-gradient(#111 0 0) 12px 42px / 31px 25px,
+        linear-gradient(#ed284f 0 0) 20px 50px / 18px 15px;
+
+    background-repeat: no-repeat;
+
+    border-radius: 8px;
+}
+
+/* Big heart in center */
+
+.big-heart {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -25%);
+
+    font-size: 47px;
+
+    z-index: 5;
+
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: translate(-50%, -25%) scale(1);
+    }
+
+    50% {
+        transform: translate(-50%, -25%) scale(1.12);
+    }
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+}
+
+button {
+    font-family: "Courier New", monospace;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    padding: 9px 25px;
+
+    background: #fff8f5;
+
+    border: 3px solid #d75a72;
+
+    box-shadow: 3px 3px 0 #b23f58;
+
+    cursor: pointer;
+
+    color: #451c25;
+
+    transition: .15s;
+}
+
+button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #b23f58;
+}
+
+#noBtn {
+    position: relative;
+}
+
+/* Final message */
+
+.final-message {
+    display: none;
+
+    text-align: center;
+}
+
+.final-message h2 {
+    font-size: 22px;
+    color: #35151c;
+
+    margin-bottom: 12px;
+}
+
+.final-message p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4a2028;
+}
+
+.final-heart {
+    font-size: 80px;
+
+    margin: 10px;
+
+    animation:
+        heartbeat .9s infinite,
+        rotateHeart 2s infinite;
+}
+
+@keyframes rotateHeart {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+
+    width: 12px;
+    height: 12px;
+
+    top: -20px;
+
+    z-index: 20;
+
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+    }
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile */
+
+@media(max-width: 500px) {
+
+    .window {
+        width: 90vw;
+        max-width: 350px;
+    }
+
+    .envelope {
+        transform: scale(.9);
+    }
+
+    .question {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container">
+
+    <!-- ENVELOPE SCREEN -->
+
+    <div class="envelope-screen" id="envelopeScreen">
+
+        <div
+            class="envelope"
+            onclick="openLetter()"
+        >
+            <div class="envelope-heart">♥</div>
+        </div>
+
+        <div class="envelope-title">
+            ♥ Happy 1 Year ♥
+        </div>
+
+        <div class="date">
+            12 May 2025
+        </div>
+
+        <div class="open-text">
+            ♥ Click to open ♥
+        </div>
+
+    </div>
+
+
+    <!-- LETTER / QUESTION -->
+
+    <div class="window" id="letter" style="display:none">
+
+        <div class="window-header">
+
+            <span>LOVE</span>
+
+            <div class="window-buttons">
+                <span>−</span>
+                <span>□</span>
+                <span>×</span>
+            </div>
+
+        </div>
+
+        <div class="heart-bar">
+            ♥ · ♥ · ♥
+        </div>
+
+        <div class="window-content">
+
+            <div class="question">
+                Happy 1 year, my love ♡<br>
+                Still love me?
+            </div>
+
+            <div class="pixel-couple">
+
+                <div class="big-heart">
+                    ❤️
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button onclick="sayYes()">
+                    YES
+                </button>
+
+                <button id="noBtn" onclick="sayNo()">
+                    NO
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FINAL SCREEN -->
+
+    <div class="window final-message" id="finalMessage">
+
+        <div class="window-header">
+
+            <span>LOVE</span>
+
+            <div class="window-buttons">
+                <span>−</span>
+                <span>□</span>
+                <span>×</span>
+            </div>
+
+        </div>
+
+        <div class="heart-bar">
+            ♥ · ♥ · ♥
+        </div>
+
+        <div class="window-content">
+
+            <h2>
+                Yoyyy!! I love you akka ♡
+            </h2>
+
+            <div class="final-heart">
+                🥰❤️
+            </div>
+
+            <p>
+                One year with you...<br>
+                and I still choose you every day. ❤️
+            </p>
+
+            <p style="margin-top:12px;">
+                Thank you for being my favorite person. 💗
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* Create floating hearts */
+
+function createHearts() {
+
+    const container = document.getElementById("hearts");
+
+    for (let i = 0; i < 35; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML =
+            Math.random() > 0.5 ? "♥" : "♡";
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 8) + "s";
+
+        heart.style.animationDelay =
+            Math.random() * 6 + "s";
+
+        heart.style.fontSize =
+            (10 + Math.random() * 14) + "px";
+
+        container.appendChild(heart);
+    }
+}
+
+createHearts();
+
+
+/* Open envelope */
+
+function openLetter() {
+
+    document.getElementById("envelopeScreen").style.display =
+        "none";
+
+    document.getElementById("letter").style.display =
+        "block";
+}
+
+
+/* NO button */
+
+function sayNo() {
+
+    const button = document.getElementById("noBtn");
+
+    const x =
+        (Math.random() * 180) - 90;
+
+    const y =
+        (Math.random() * 100) - 50;
+
+    button.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+}
+
+
+/* YES button */
+
+function sayYes() {
+
+    document.getElementById("letter").style.display =
+        "none";
+
+    document.getElementById("finalMessage").style.display =
+        "block";
+
+    createConfetti();
+
+}
+
+
+/* Confetti */
+
+function createConfetti() {
+
+    const symbols = [
+        "♥",
+        "❤",
+        "💗",
+        "💖",
+        "🌸"
+    ];
+
+    for (let i = 0; i < 80; i++) {
+
+        const piece =
+            document.createElement("div");
+
+        piece.className =
+            "confetti";
+
+        piece.innerHTML =
+            symbols[
+                Math.floor(
+                    Math.random() * symbols.length
+                )
+            ];
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+        piece.style.fontSize =
+            (10 + Math.random() * 18) + "px";
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 6000);
+    }
+}
+
+</script>
+
+</body>
+</html>
